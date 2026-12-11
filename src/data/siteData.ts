@@ -1,0 +1,269 @@
+export interface ServiceItem {
+  id: string;
+  index: string;
+  title: string;
+  priceFrom: string;
+  description: string;
+  tags: string[];
+  url: string;
+  icon: 'bot' | 'miniapp' | 'ai' | 'windows' | 'server' | 'landing';
+}
+
+export interface PortfolioItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  image: string;
+  demoUrl?: string;
+  demoLabel?: string;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+  icon: 'message' | 'layers' | 'rocket';
+}
+
+export interface ContactLink {
+  id: string;
+  label: string;
+  handle: string;
+  description: string;
+  url: string;
+  icon: 'telegram' | 'channel' | 'kwork' | 'github';
+}
+
+export const PROFILE = {
+  brand: 'Yabl1ch Studio',
+  name: 'Максим (Yabl1ch)',
+  roleBadge: 'Открыт к новым проектам',
+  subtitle:
+    'Делаю Telegram-ботов, Mini Apps, Discord-ботов, скрипты автоматизации, утилиты для Windows и лендинги под ключ',
+  avatar: './images/avatar.webp',
+  links: {
+    kwork: 'https://kwork.ru/user/yabl1ch',
+    miniApp: 'https://t.me/yabl1ch_demo_bot',
+    channel: 'https://t.me/yabl1ch_works',
+    telegram: 'https://t.me/Yabl1ch',
+    github: 'https://github.com/Yabl1ch',
+  },
+} as const;
+
+export const HERO_HIGHLIGHTS = [
+  {
+    label: 'Формат работы',
+    value: 'Под ключ',
+    note: 'От обсуждения логики до запуска и проверки',
+  },
+  {
+    label: 'Прозрачность',
+    value: 'Живое демо',
+    note: 'Показываю результат в работе до финальной сдачи',
+  },
+  {
+    label: 'Поддержка',
+    value: 'Запуск 24/7',
+    note: 'Настройка на VPS или передача готовой сборки',
+  },
+] as const;
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: 'telegram-bots',
+    index: '01',
+    title: 'Telegram-боты',
+    priceFrom: 'от 1 500 ₽',
+    description:
+      'Приём заявок, пошаговые анкеты, каталоги услуг, рассылки, админ-панели и интеграции с таблицами или CRM.',
+    tags: ['Заявки и продажи', 'Меню и база', 'Уведомления'],
+    url: 'https://kwork.ru/script-programming/55769899/sdelayu-telegram-bota-pod-klyuch-dlya-zayavok-prodazh-i-zadach',
+    icon: 'bot',
+  },
+  {
+    id: 'telegram-mini-apps',
+    index: '02',
+    title: 'Telegram Mini Apps',
+    priceFrom: 'от 2 500 ₽',
+    description:
+      'Полноценные веб-приложения внутри Telegram: интерактивные витрины, корзины, калькуляторы и онлайн-запись.',
+    tags: ['Каталог и запись', 'Адаптив под мобильные', 'Связка с ботом'],
+    url: 'https://kwork.ru/script-programming/55770275/sdelayu-telegram-mini-app-pod-klyuch-katalog-zapis-bot',
+    icon: 'miniapp',
+  },
+  {
+    id: 'ai-consultants',
+    index: '03',
+    title: 'ИИ-боты консультанты',
+    priceFrom: 'от 2 000 ₽',
+    description:
+      'Умные ассистенты на базе нейросетей в Telegram: отвечают по вашей базе знаний, консультируют по прайсу и передают лиды.',
+    tags: ['База знаний', 'Ответы 24/7', 'Передача менеджеру'],
+    url: 'https://kwork.ru/script-programming/55773600/sdelayu-ii-bota-konsultanta-na-baze-neyroseti-v-telegram',
+    icon: 'ai',
+  },
+  {
+    id: 'windows-and-chrome',
+    index: '04',
+    title: 'Программы для Windows и Chrome-расширения',
+    priceFrom: 'от 1 500 ₽',
+    description:
+      'Настольные утилиты с аккуратным интерфейсом и расширения для браузера под конкретные рабочие сценарии.',
+    tags: ['EXE под Windows', 'Chrome Extension', 'Понятный UI'],
+    url: 'https://kwork.ru/software/55770426/sdelayu-programmu-ili-utilitu-dlya-windows-pod-vashi-zadachi',
+    icon: 'windows',
+  },
+  {
+    id: 'automation-and-server',
+    index: '05',
+    title: 'Скрипты автоматизации и запуск на сервере 24/7',
+    priceFrom: 'от 500 ₽',
+    description:
+      'Автоматизация рутинных действий, обработка файлов и таблиц, а также надёжный деплой ботов на VPS с автоперезапуском.',
+    tags: ['Linux VPS', 'Автоперезапуск', 'Парсинг и отчёты'],
+    url: 'https://kwork.ru/server-administration/55773280/ustanovlyu-i-zapushchu-vashego-bota-ili-skript-na-servere-kruglosutochno',
+    icon: 'server',
+  },
+  {
+    id: 'landings-and-sites',
+    index: '06',
+    title: 'Лендинги и небольшие сайты',
+    priceFrom: 'от 2 000 ₽',
+    description:
+      'Быстрые адаптивные сайты-визитки и промо-страницы с чистой структурой, плавными анимациями и удобной подачей.',
+    tags: ['Адаптив ПК + мобилка', 'Быстрая загрузка', 'Деплой под ключ'],
+    url: 'https://kwork.ru/website-development/55770000/sdelayu-sovremenniy-lending-ili-nebolshoy-sayt-pod-klyuch',
+    icon: 'landing',
+  },
+];
+
+export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
+  {
+    id: 'yabl1ch-miniapp',
+    index: '01',
+    title: 'Yabl1ch Studio Mini App',
+    category: 'Telegram Mini App',
+    description:
+      'Интерактивный конструктор и витрина услуг внутри Telegram. Позволяет выбрать формат проекта, подключить модули, сразу увидеть ориентировочный бюджет и отправить заявку в бот.',
+    tags: ['Калькулятор', 'Каталог', 'Telegram WebApp'],
+    image: './images/miniapp.webp',
+    demoUrl: 'https://t.me/yabl1ch_demo_bot',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'kora-roastery',
+    index: '02',
+    title: 'KORA ROASTERY',
+    category: 'Демо-лендинг',
+    description:
+      'Витрина обжарочной спешелти-кофе с карточками лотов, аккуратной типографикой, плавным скроллом и точной адаптацией под телефоны и широкие экраны.',
+    tags: ['Витрина лотов', 'Плавный скролл', 'Адаптив'],
+    image: './images/kora-roastery.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-kora-roastery/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'pulseflow',
+    index: '03',
+    title: 'PulseFlow',
+    category: 'Демо-лендинг',
+    description:
+      'Интерактивный лендинг сервиса автоматизации и аналитики. Собран на модульной Bento-сетке с чёткой структурой экранов и отзывчивыми переходами.',
+    tags: ['Bento-сетка', 'Интерактив', 'Высокая читаемость'],
+    image: './images/pulseflow.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-pulseflow/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'glyph-master',
+    index: '04',
+    title: 'Glyph Master',
+    category: 'Веб-инструмент',
+    description:
+      'Локальный редактор шрифтов в браузере без подписок. Рисование глифов по сетке с калькой, живой предпросмотр фраз и экспорт сразу в TTF, OTF и WOFF2 одним ZIP-архивом.',
+    tags: ['RU + EN раскладки', 'TTF / OTF / WOFF2', 'Локальная сборка'],
+    image: './images/glyph-master.webp',
+  },
+  {
+    id: 'aura-studio',
+    index: '05',
+    title: 'Aura Studio',
+    category: 'Веб-приложение с ИИ',
+    description:
+      'Инструмент быстрого подбора визуального стиля перед версткой. По короткому описанию через нейросеть подбирает палитру, контрасты, шрифтовую пару и готовый дизайн-профиль.',
+    tags: ['Палитры и контраст', 'Шрифтовые пары', 'Экспорт токенов'],
+    image: './images/aura-studio.webp',
+  },
+  {
+    id: 'yabl1ch-voice',
+    index: '06',
+    title: 'Yabl1chVoice',
+    category: 'Программа для Windows',
+    description:
+      'Лёгкая утилита обработки голоса для Windows в реальном времени без рекламы и лишней нагрузки. Модульный тёмный интерфейс, пресеты, шумодав и 10-полосный эквалайзер.',
+    tags: ['Задержка ~21 мс', '10-полосный EQ', 'Шумодав и пресеты'],
+    image: './images/yabl1chvoice.webp',
+  },
+];
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    number: '01',
+    title: 'Обсуждаем задачу',
+    description:
+      'Разбираем, что именно нужно получить в итоге. Согласуем список функций, понятные сроки и стоимость до начала разработки.',
+    icon: 'message',
+  },
+  {
+    number: '02',
+    title: 'Собираю и показываю в деле',
+    description:
+      'Пишу чистый рабочий вариант и отправляю живое демо или сборку на проверку. Оперативно вношу правки по вашим комментариям.',
+    icon: 'layers',
+  },
+  {
+    number: '03',
+    title: 'Запускаем у вас на сервере или компьютере',
+    description:
+      'Помогаю развернуть бота, сайт или утилиту в рабочем окружении, настраиваю стабильную работу 24/7 и передаю краткую инструкцию.',
+    icon: 'rocket',
+  },
+];
+
+export const CONTACT_LINKS: ContactLink[] = [
+  {
+    id: 'telegram',
+    label: 'Telegram',
+    handle: '@Yabl1ch',
+    description: 'Прямая связь по задачам и оценке',
+    url: 'https://t.me/Yabl1ch',
+    icon: 'telegram',
+  },
+  {
+    id: 'channel',
+    label: 'Канал с работами',
+    handle: '@yabl1ch_works',
+    description: 'Свежие кейсы, демо и обновления',
+    url: 'https://t.me/yabl1ch_works',
+    icon: 'channel',
+  },
+  {
+    id: 'kwork',
+    label: 'Kwork',
+    handle: 'kwork.ru/user/yabl1ch',
+    description: 'Безопасная сделка и готовые кворки',
+    url: 'https://kwork.ru/user/yabl1ch',
+    icon: 'kwork',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    handle: 'github.com/Yabl1ch',
+    description: 'Открытые демо-репозитории и код',
+    url: 'https://github.com/Yabl1ch',
+    icon: 'github',
+  },
+];
