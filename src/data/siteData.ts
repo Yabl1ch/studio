@@ -154,8 +154,20 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     demoLabel: 'Открыть демо',
   },
   {
-    id: 'kora-roastery',
+    id: 'yabl1ch-masker',
     index: '02',
+    title: 'Yabl1ch Masker',
+    category: 'Расширение Chrome',
+    description:
+      'Бесплатное локальное расширение для приватности на стримах, созвонах и скриншотах. Пассивный "Стриминг-мод" по всему браузеру, 6 переключателей автомаскировки, "Чёрная плашка", пипетка и чистый PNG в 1 клик.',
+    tags: ['Стриминг-мод', 'Chrome MV3', 'Open Source MIT'],
+    image: './images/yabl1ch-masker.webp',
+    demoUrl: 'https://github.com/Yabl1ch/yabl1ch-masker/releases/tag/v1.3.0',
+    demoLabel: 'Открыть релиз',
+  },
+  {
+    id: 'kora-roastery',
+    index: '03',
     title: 'KORA ROASTERY',
     category: 'Демо-лендинг',
     description:
@@ -167,7 +179,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'pulseflow',
-    index: '03',
+    index: '04',
     title: 'PulseFlow',
     category: 'Демо-лендинг',
     description:
@@ -179,7 +191,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'glyph-master',
-    index: '04',
+    index: '05',
     title: 'Glyph Master',
     category: 'Веб-инструмент',
     description:
@@ -189,7 +201,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'aura-studio',
-    index: '05',
+    index: '06',
     title: 'Aura Studio',
     category: 'Веб-приложение с ИИ',
     description:
@@ -199,7 +211,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'yabl1ch-voice',
-    index: '06',
+    index: '07',
     title: 'Yabl1chVoice',
     category: 'Программа для Windows',
     description:
