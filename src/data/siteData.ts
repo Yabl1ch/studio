@@ -219,6 +219,30 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     tags: ['Задержка ~21 мс', '10-полосный EQ', 'Шумодав и пресеты'],
     image: './images/yabl1chvoice.webp',
   },
+  {
+    id: 'demo-aero-corp',
+    index: '08',
+    title: 'АвиаТех Групп',
+    category: 'Корпоративный сайт',
+    description:
+      'Строгий 4-страничный корпоративный сайт для авиационной компании на чистом HTML/CSS/JS без конструкторов, с таблицей флота, разделом безопасности и формой обратной связи.',
+    tags: ['HTML/CSS/JS', 'Многостраничник', 'Анти-слоп'],
+    image: './images/demo-aero-corp.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-aero-corp/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'demo-agro-monitor',
+    index: '09',
+    title: 'АгроСпутник',
+    category: 'Веб-сервис мониторинга',
+    description:
+      'Мобильный веб-сервис спутникового мониторинга полей: интерактивная карта Leaflet (NDVI/NDMI), живой 3-дневный «Светофор опрыскивания» через Open-Meteo API и контрастный интерфейс под работу на солнце.',
+    tags: ['Leaflet', 'Open-Meteo API', 'Mobile UI'],
+    image: './images/demo-agro-monitor.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-agro-monitor/',
+    demoLabel: 'Открыть демо',
+  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
