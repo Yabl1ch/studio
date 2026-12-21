@@ -166,8 +166,20 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     demoLabel: 'Открыть релиз',
   },
   {
-    id: 'kora-roastery',
+    id: 'demo-kryazh-workshop',
     index: '03',
+    title: 'Кряж — столярная мастерская',
+    category: 'Многостраничный сайт',
+    description:
+      '15-страничный редакционный сайт мебельной мастерской на чистом HTML, CSS и JS без конструкторов. Асимметричная сетка, таблица артикулов, интерактивный расчёт стоимости стола и плавный скролл.',
+    tags: ['15 страниц', 'Калькулятор стола', 'Чистый HTML/CSS/JS'],
+    image: './images/demo-kryazh-workshop.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-kryazh-workshop/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'kora-roastery',
+    index: '04',
     title: 'KORA ROASTERY',
     category: 'Демо-лендинг',
     description:
@@ -179,7 +191,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'pulseflow',
-    index: '04',
+    index: '05',
     title: 'PulseFlow',
     category: 'Демо-лендинг',
     description:
@@ -191,7 +203,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'glyph-master',
-    index: '05',
+    index: '06',
     title: 'Glyph Master',
     category: 'Веб-инструмент',
     description:
@@ -201,7 +213,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'aura-studio',
-    index: '06',
+    index: '07',
     title: 'Aura Studio',
     category: 'Веб-приложение с ИИ',
     description:
@@ -211,7 +223,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'yabl1ch-voice',
-    index: '07',
+    index: '08',
     title: 'Yabl1chVoice',
     category: 'Программа для Windows',
     description:
@@ -221,7 +233,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-aero-corp',
-    index: '08',
+    index: '09',
     title: 'АвиаТех Групп',
     category: 'Корпоративный сайт',
     description:
@@ -233,7 +245,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-agro-monitor',
-    index: '09',
+    index: '10',
     title: 'АгроСпутник',
     category: 'Веб-сервис мониторинга',
     description:
