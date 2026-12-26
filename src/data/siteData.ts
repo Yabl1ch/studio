@@ -178,8 +178,20 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     demoLabel: 'Открыть демо',
   },
   {
-    id: 'b2b-design-pack',
+    id: 'concept-synergystom',
     index: '04',
+    title: 'Синергия+Стом — стоматология в Москве',
+    category: 'Концепт сайта',
+    description:
+      'Концепт сайта для московской клиники функциональной стоматологии: 41 реальная позиция прайса, калькулятор сметы визита, 7 врачей, реальные кейсы «до и после» и запись в 2 клика.',
+    tags: ['41 позиция прайса', 'Калькулятор сметы', 'Запись в 2 клика'],
+    image: './images/concept-synergystom.webp',
+    demoUrl: 'https://yabl1ch.github.io/concept-synergystom/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'b2b-design-pack',
+    index: '05',
     title: 'B2B-презентации, инфографика и макеты',
     category: 'Дизайн и презентации',
     description:
@@ -191,7 +203,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'yabl1ch-masker',
-    index: '05',
+    index: '06',
     title: 'Yabl1ch Masker',
     category: 'Расширение Chrome',
     description:
@@ -203,7 +215,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-kryazh-workshop',
-    index: '06',
+    index: '07',
     title: 'Кряж — столярная мастерская',
     category: 'Многостраничный сайт',
     description:
@@ -215,7 +227,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-valday-tehnika',
-    index: '07',
+    index: '08',
     title: 'Валдай Техника — каталог спецтехники',
     category: 'B2B-каталог и аренда',
     description:
@@ -227,7 +239,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-veresk-clinic',
-    index: '08',
+    index: '09',
     title: 'Вереск — стоматологическая клиника',
     category: 'Многостраничный сайт',
     description:
@@ -239,7 +251,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'kora-roastery',
-    index: '09',
+    index: '10',
     title: 'KORA ROASTERY',
     category: 'Демо-лендинг',
     description:
@@ -251,7 +263,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'pulseflow',
-    index: '10',
+    index: '11',
     title: 'PulseFlow',
     category: 'Демо-лендинг',
     description:
@@ -263,7 +275,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'glyph-master',
-    index: '11',
+    index: '12',
     title: 'Glyph Master',
     category: 'Веб-инструмент',
     description:
@@ -273,7 +285,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'aura-studio',
-    index: '12',
+    index: '13',
     title: 'Aura Studio',
     category: 'Веб-приложение с ИИ',
     description:
@@ -283,7 +295,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'yabl1ch-voice',
-    index: '13',
+    index: '14',
     title: 'Yabl1chVoice',
     category: 'Программа для Windows',
     description:
@@ -293,7 +305,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-aero-corp',
-    index: '14',
+    index: '15',
     title: 'АвиаТех Групп',
     category: 'Корпоративный сайт',
     description:
@@ -305,7 +317,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-agro-monitor',
-    index: '15',
+    index: '16',
     title: 'АгроСпутник',
     category: 'Веб-сервис мониторинга',
     description:
