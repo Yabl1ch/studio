@@ -4,7 +4,8 @@ import { PROFILE } from '../data/siteData';
 const NAV_ITEMS = [
   { href: '#services', label: 'Услуги' },
   { href: '#portfolio', label: 'Портфолио' },
-  { href: '#process', label: 'Как работаю' },
+  { href: '#agencies', label: 'Агентствам' },
+  { href: '#process', label: 'Процесс' },
   { href: '#contacts', label: 'Контакты' },
 ] as const;
 

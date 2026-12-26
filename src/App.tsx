@@ -1,28 +1,39 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import {
   ArrowUpRight,
   Bot,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Clock,
   ExternalLink,
+  FileText,
   Globe,
   Layers,
+  LayoutGrid,
   MessageSquare,
   Monitor,
+  Presentation,
   Radio,
   Rocket,
   Server,
+  ShieldCheck,
   Smartphone,
   Sparkles,
 } from 'lucide-react';
 import {
+  AGENCY_OFFERS,
+  AGENCY_TERMS_NOTE,
   CONTACT_LINKS,
   HERO_HIGHLIGHTS,
   PORTFOLIO_PROJECTS,
   PROCESS_STEPS,
   PROFILE,
   SERVICES,
+  type AgencyOfferItem,
   type ContactLink,
+  type PortfolioItem,
   type ProcessStep,
   type ServiceItem,
 } from './data/siteData';
@@ -75,8 +86,168 @@ function ContactIcon({ icon }: { icon: ContactLink['icon'] }) {
   }
 }
 
+function AgencyIcon({ icon }: { icon: AgencyOfferItem['icon'] }) {
+  const cls = 'h-5 w-5 text-[var(--accent-primary)]';
+  switch (icon) {
+    case 'layout':
+      return <LayoutGrid className={cls} strokeWidth={1.85} />;
+    case 'globe':
+      return <Globe className={cls} strokeWidth={1.85} />;
+    case 'bot':
+      return <Bot className={cls} strokeWidth={1.85} />;
+    case 'presentation':
+      return <Presentation className={cls} strokeWidth={1.85} />;
+  }
+}
+
+function ProjectCard({
+  project,
+  horizontal = false,
+  tabIndex,
+  eager = false,
+}: {
+  project: PortfolioItem;
+  horizontal?: boolean;
+  tabIndex?: number;
+  eager?: boolean;
+}) {
+  const cta = project.demoUrl ? (
+    <a
+      href={project.demoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={tabIndex}
+      className="ds-btn-primary !min-h-[40px] w-full !rounded-[12px] !py-2 text-[13.5px]"
+    >
+      <span>{project.demoLabel ?? 'Открыть демо'}</span>
+      <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.1} />
+    </a>
+  ) : (
+    <a
+      href={PROFILE.links.channel}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={tabIndex}
+      className="ds-btn-secondary !min-h-[40px] w-full !rounded-[12px] !py-2 text-[13px]"
+    >
+      <span>Обзор в канале</span>
+      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-primary)]" strokeWidth={2} />
+    </a>
+  );
+
+  if (horizontal) {
+    return (
+      <SpotlightCard cornerMarks className="h-full p-4 sm:p-5 lg:p-6">
+        <div className="grid h-full grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-7">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] border border-[rgba(134,239,172,0.18)] bg-[#07130E] lg:col-span-7">
+            <img
+              src={project.image}
+              alt={`Превью проекта ${project.title}`}
+              width={800}
+              height={450}
+              loading="lazy"
+              className="ds-preview-zoom h-full w-full object-cover object-top"
+            />
+            <span className="font-mono-hud absolute top-2.5 left-2.5 rounded-full border border-[rgba(134,239,172,0.28)] bg-[rgba(6,16,12,0.84)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--accent-bright)] backdrop-blur-md">
+              {project.category}
+            </span>
+          </div>
+
+          <div className="flex h-full flex-col justify-between gap-5 px-1 lg:col-span-5 lg:py-1">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-hud rounded-full border border-[rgba(74,222,128,0.26)] bg-[rgba(74,222,128,0.1)] px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[var(--accent-bright)]">
+                  Флагман · {project.index}
+                </span>
+              </div>
+              <h3 className="font-display mt-3 text-[clamp(1.15rem,2vw,1.55rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-[var(--text-primary)]">
+                {project.title}
+              </h3>
+              <p className="mt-3 text-[14.2px] leading-[1.64] text-[var(--text-secondary)]">
+                {project.description}
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[rgba(134,239,172,0.15)] bg-[rgba(4,12,9,0.56)] px-2.5 py-1 text-[11.5px] text-[var(--text-muted)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="border-t border-[var(--glass-hairline)] pt-4">{cta}</div>
+            </div>
+          </div>
+        </div>
+      </SpotlightCard>
+    );
+  }
+
+  return (
+    <SpotlightCard className="h-full p-4 sm:p-5">
+      <div className="flex h-full flex-col justify-between gap-4">
+        <div>
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] border border-[rgba(134,239,172,0.15)] bg-[#07130E]">
+            <img
+              src={project.image}
+              alt={`Превью проекта ${project.title}`}
+              width={800}
+              height={450}
+              loading={eager ? 'eager' : 'lazy'}
+              className="ds-preview-zoom h-full w-full object-cover object-top"
+            />
+            <span className="font-mono-hud absolute top-2.5 left-2.5 rounded-full border border-[rgba(134,239,172,0.22)] bg-[rgba(6,16,12,0.82)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--accent-bright)] backdrop-blur-md">
+              {project.category}
+            </span>
+          </div>
+
+          <div className="mt-4 px-1">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="font-display text-[16.5px] font-semibold leading-[1.28] tracking-[-0.015em] text-[var(--text-primary)]">
+                {project.title}
+              </h3>
+              <span className="font-mono-hud shrink-0 pt-0.5 text-[11px] text-[var(--text-muted)]">
+                {project.index}
+              </span>
+            </div>
+            <p className="mt-2 text-[13.8px] leading-[1.6] text-[var(--text-secondary)]">
+              {project.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-3.5 px-1 pt-1">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-[rgba(134,239,172,0.13)] bg-[rgba(4,12,9,0.52)] px-2.5 py-1 text-[11.5px] text-[var(--text-muted)]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div className="border-t border-[var(--glass-hairline)] pt-3.5">{cta}</div>
+        </div>
+      </div>
+    </SpotlightCard>
+  );
+}
+
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+
+  const featuredProjects = PORTFOLIO_PROJECTS.filter((item) => item.featured);
+  const extraProjects = PORTFOLIO_PROJECTS.filter((item) => !item.featured);
+  const flagshipProject = featuredProjects[0];
+  const gridFlagships = featuredProjects.slice(1);
 
   useEffect(() => {
     const isDesktopPointer = window.matchMedia('(pointer: fine)').matches;
@@ -387,85 +558,134 @@ export default function App() {
                   id="portfolio-heading"
                   className="font-display text-[clamp(1.4rem,2.5vw,2.2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)]"
                 >
-                  Реальные работы и живые демо
+                  Избранные работы и живые демо
                 </h2>
               </div>
               <p className="max-w-[44ch] text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
-                Восемнадцать реализованных проектов: концепты сайтов, B2B-каталоги с калькуляторами, презентации и инфографика, Telegram Mini App, Chrome-расширение, веб-сервисы и утилита для Windows.
+                Десять разноплановых коммерческих продуктов на первом плане — от Telegram Mini App, юнит-экономики WB/Ozon и квизов до B2B-каталогов и карт. Ещё {extraProjects.length} работ спрятаны ниже.
               </p>
             </div>
           </Reveal>
 
+          {flagshipProject && (
+            <Reveal className="mb-4 min-w-0 sm:mb-5">
+              <ProjectCard project={flagshipProject} horizontal />
+            </Reveal>
+          )}
+
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PORTFOLIO_PROJECTS.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 0.045} className="h-full min-w-0">
-                <SpotlightCard className="h-full p-4 sm:p-5">
-                  <div className="flex h-full flex-col justify-between gap-4">
+            {gridFlagships.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 0.04} className="h-full min-w-0">
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
+
+          {extraProjects.length > 0 && (
+            <div className="mt-5 sm:mt-6">
+              {showAllProjects && (
+                <div
+                  id="portfolio-extra-grid"
+                  className="ds-expand-panel grid grid-cols-1 gap-4 pt-1 pb-2 sm:gap-5 md:grid-cols-2 lg:grid-cols-3"
+                >
+                  {extraProjects.map((project) => (
+                    <div key={project.id} className="h-full min-w-0">
+                      <ProjectCard project={project} eager />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-5 flex justify-center">
+                <button
+                  type="button"
+                  aria-expanded={showAllProjects}
+                  aria-controls="portfolio-extra-grid"
+                  onClick={() => setShowAllProjects((prev) => !prev)}
+                  className="ds-btn-secondary !rounded-full !px-6 !py-2.5 text-[13.5px]"
+                >
+                  <span>
+                    {showAllProjects
+                      ? 'Свернуть дополнительные работы'
+                      : `Показать остальные ${extraProjects.length} работ`}
+                  </span>
+                  {showAllProjects ? (
+                    <ChevronUp className="h-4 w-4 text-[var(--accent-primary)]" strokeWidth={2} />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 text-[var(--accent-primary)]" strokeWidth={2} />
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* SECTION 03: FOR DIGITAL AGENCIES */}
+        <section id="agencies" aria-labelledby="agencies-heading" className="mt-16 sm:mt-20">
+          <Reveal>
+            <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+              <div className="space-y-3">
+                <span className="ds-section-eyebrow">03 / Для агентств</span>
+                <h2
+                  id="agencies-heading"
+                  className="font-display text-[clamp(1.38rem,2.4vw,2.1rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)]"
+                >
+                  Для digital-агентств и студий
+                </h2>
+              </div>
+              <p className="max-w-[44ch] text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
+                Быстрый субподряд без срывов и конструкторов. Прозрачные вилки для расчёта с клиентом до старта.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {AGENCY_OFFERS.map((offer, idx) => (
+              <Reveal key={offer.id} delay={idx * 0.045} className="h-full min-w-0">
+                <SpotlightCard className="h-full p-5 sm:p-6">
+                  <div className="flex h-full flex-col justify-between gap-5">
                     <div>
-                      {/* Concentric preview frame: outer 28px - 16px/20px padding -> 16px inner */}
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] border border-[rgba(134,239,172,0.15)] bg-[#07130E]">
-                        <img
-                          src={project.image}
-                          alt={`Превью проекта ${project.title}`}
-                          width={800}
-                          height={450}
-                          loading="lazy"
-                          className="ds-preview-zoom h-full w-full object-cover object-top"
-                        />
-                        <span className="font-mono-hud absolute top-2.5 left-2.5 rounded-full border border-[rgba(134,239,172,0.22)] bg-[rgba(6,16,12,0.82)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--accent-bright)] backdrop-blur-md">
-                          {project.category}
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="ds-icon-lift flex h-10 w-10 items-center justify-center rounded-[12px] border border-[rgba(134,239,172,0.18)] bg-[rgba(74,222,128,0.1)]">
+                          <AgencyIcon icon={offer.icon} />
+                        </div>
+                        <span className="font-mono-hud text-[11px] text-[var(--text-muted)]">
+                          {offer.index}
                         </span>
                       </div>
 
-                      <div className="mt-4 px-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-display text-[17px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
-                            {project.title}
-                          </h3>
-                          <span className="font-mono-hud text-[11px] text-[var(--text-muted)]">
-                            {project.index}
-                          </span>
-                        </div>
-                        <p className="mt-2 text-[13.8px] leading-[1.6] text-[var(--text-secondary)]">
-                          {project.description}
-                        </p>
-                      </div>
+                      <h3 className="font-display mt-4 text-[15.5px] font-semibold leading-[1.3] tracking-[-0.015em] text-[var(--text-primary)]">
+                        {offer.title}
+                      </h3>
+                      <p className="mt-2.5 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
+                        {offer.description}
+                      </p>
                     </div>
 
-                    <div className="space-y-3.5 px-1 pt-1">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-[rgba(134,239,172,0.13)] bg-[rgba(4,12,9,0.52)] px-2.5 py-1 text-[11.5px] text-[var(--text-muted)]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="space-y-3">
+                      {offer.link && (
+                        <a
+                          href={offer.link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--accent-bright)] no-underline transition-colors hover:text-[var(--text-primary)]"
+                        >
+                          <span>{offer.link.label}</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            strokeWidth={2}
+                          />
+                        </a>
+                      )}
 
-                      <div className="border-t border-[var(--glass-hairline)] pt-3.5">
-                        {project.demoUrl ? (
-                          <a
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ds-btn-primary !min-h-[40px] w-full !rounded-[12px] !py-2 text-[13.5px]"
-                          >
-                            <span>{project.demoLabel ?? 'Открыть демо'}</span>
-                            <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.1} />
-                          </a>
-                        ) : (
-                          <a
-                            href={PROFILE.links.channel}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ds-btn-secondary !min-h-[40px] w-full !rounded-[12px] !py-2 text-[13px]"
-                          >
-                            <span>Обзор в канале</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-primary)]" strokeWidth={2} />
-                          </a>
-                        )}
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--glass-hairline)] pt-3.5">
+                        <span className="font-mono-hud text-[13.5px] font-semibold text-[var(--accent-bright)]">
+                          {offer.price}
+                        </span>
+                        <span className="font-mono-hud inline-flex items-center gap-1 rounded-full border border-[rgba(74,222,128,0.22)] bg-[rgba(74,222,128,0.09)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-mint)]">
+                          <Clock className="h-3 w-3 text-[var(--accent-primary)]" strokeWidth={2} />
+                          {offer.timeline}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -473,14 +693,50 @@ export default function App() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={0.12} className="mt-4 sm:mt-5">
+            <SpotlightCard interactive={false} sweep={false} className="p-5 sm:p-6">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[rgba(74,222,128,0.26)] bg-[rgba(74,222,128,0.12)]">
+                    <ShieldCheck className="h-5 w-5 text-[var(--accent-primary)]" strokeWidth={1.9} />
+                  </div>
+                  <p className="max-w-[68ch] text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                    {AGENCY_TERMS_NOTE}
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center lg:shrink-0">
+                  <a
+                    href={PROFILE.links.telegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ds-btn-primary w-full !px-5 !py-2.5 text-[13.5px] sm:w-auto"
+                  >
+                    <TelegramIcon className="h-[16px] w-[16px] shrink-0" />
+                    <span>Обсудить субподряд</span>
+                  </a>
+                  <a
+                    href="./Subcontract_Price_2027.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ds-btn-secondary w-full !px-4 !py-2.5 text-[13.5px] sm:w-auto"
+                  >
+                    <FileText className="h-[16px] w-[16px] shrink-0 text-[var(--accent-primary)]" strokeWidth={1.9} />
+                    <span>Прайс для агентств (PDF)</span>
+                  </a>
+                </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
         </section>
 
-        {/* SECTION 03: PROCESS */}
+        {/* SECTION 04: PROCESS */}
         <section id="process" aria-labelledby="process-heading" className="mt-16 sm:mt-20">
           <Reveal>
             <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-3">
-                <span className="ds-section-eyebrow">03 / Процесс</span>
+                <span className="ds-section-eyebrow">04 / Процесс</span>
                 <h2
                   id="process-heading"
                   className="font-display text-[clamp(1.4rem,2.5vw,2.2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)]"
@@ -523,7 +779,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 04: CONTACTS & FOOTER */}
+        {/* SECTION 05: CONTACTS & FOOTER */}
         <section id="contacts" aria-labelledby="contacts-heading" className="mt-16 sm:mt-20">
           <Reveal>
             <SpotlightCard
@@ -534,7 +790,7 @@ export default function App() {
             >
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="space-y-3">
-                  <span className="ds-section-eyebrow">04 / Контакты</span>
+                  <span className="ds-section-eyebrow">05 / Контакты</span>
                   <h2
                     id="contacts-heading"
                     className="font-display text-[clamp(1.4rem,2.5vw,2.2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)]"

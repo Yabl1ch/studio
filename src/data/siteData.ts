@@ -19,6 +19,21 @@ export interface PortfolioItem {
   image: string;
   demoUrl?: string;
   demoLabel?: string;
+  featured: boolean;
+}
+
+export interface AgencyOfferItem {
+  id: string;
+  index: string;
+  title: string;
+  price: string;
+  timeline: string;
+  description: string;
+  icon: 'layout' | 'globe' | 'bot' | 'presentation';
+  link?: {
+    label: string;
+    url: string;
+  };
 }
 
 export interface ProcessStep {
@@ -152,42 +167,46 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     image: './images/miniapp.webp',
     demoUrl: 'https://t.me/yabl1ch_demo_bot',
     demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
-    id: 'concept-smilespa',
+    id: 'wb-ozon-calc',
     index: '02',
-    title: 'Стоматология Smile Spa',
-    category: 'Концепт сайта',
+    title: 'Калькулятор юнит-экономики WB и Ozon',
+    category: 'E-commerce инструмент',
     description:
-      'Концепт сайта и интерактивной прайс-витрины для центра взрослой стоматологии: подбор услуг по шести направлениям, запись в три клика, блок лечения во сне и быстрая сборка обращения.',
-    tags: ['Прайс-витрина', 'Подбор услуги', 'Чистый HTML/CSS/JS'],
-    image: './images/concept-smilespa.webp',
-    demoUrl: 'https://yabl1ch.github.io/concept-smilespa/',
+      'Интерактивный расчёт маржи, ROI, комиссий и логистики для селлеров Wildberries и Ozon. Мгновенный пересчёт сценариев цены, налога и выкупа прямо в браузере без Excel и подписок.',
+    tags: ['WB и Ozon', 'Маржа и ROI', 'Веб-калькулятор'],
+    image: './images/wb-ozon-calc.webp',
+    demoUrl: 'https://yabl1ch.github.io/wb-ozon-unit-calc/',
     demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
-    id: 'concept-spetstehnika1',
+    id: 'demo-quiz-remont',
     index: '03',
-    title: 'Спецтехника №1',
-    category: 'B2B-каталог и аренда',
+    title: 'Рекламный квиз-калькулятор без Marquiz',
+    category: 'Квиз и лидогенерация',
     description:
-      'Каталог 13 машин и калькулятор смены с переключением режима «без НДС / с НДС». Подбор спецтехники по задаче на объекте, расчёт смен и сыпучих материалов с отправкой заявки диспетчеру.',
-    tags: ['13 машин в каталоге', 'Калькулятор с НДС', 'Чистый HTML/CSS/JS'],
-    image: './images/concept-spetstehnika1.webp',
-    demoUrl: 'https://yabl1ch.github.io/concept-spetstehnika1/',
+      'Пошаговый квиз расчёта ремонта с мгновенной сметой и передачей лида без ежемесячной подписки на конструкторы. Адаптив под мобильный трафик и чистый код под любой хостинг.',
+    tags: ['Без подписок', 'Смета по шагам', 'Высокая конверсия'],
+    image: './images/demo-quiz-remont.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-quiz-remont/',
     demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
     id: 'concept-synergystom',
     index: '04',
     title: 'Синергия+Стом — стоматология в Москве',
-    category: 'Концепт сайта',
+    category: 'Медицина и запись',
     description:
       'Концепт сайта для московской клиники функциональной стоматологии: 41 реальная позиция прайса, калькулятор сметы визита, 7 врачей, реальные кейсы «до и после» и запись в 2 клика.',
     tags: ['41 позиция прайса', 'Калькулятор сметы', 'Запись в 2 клика'],
     image: './images/concept-synergystom.webp',
     demoUrl: 'https://yabl1ch.github.io/concept-synergystom/',
     demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
     id: 'concept-ragnar',
@@ -200,22 +219,11 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     image: './images/concept-ragnar.webp',
     demoUrl: 'https://yabl1ch.github.io/concept-ragnar/',
     demoLabel: 'Открыть демо',
-  },
-  {
-    id: 'concept-pegas',
-    index: '06',
-    title: 'СК «Пегас» — спецтехника в Санкт-Петербурге',
-    category: 'B2B-каталог и аренда',
-    description:
-      'Концепт сайта для петербургского парка спецтехники без посредников: подбор машин по виду работ и маркам, сборка заявки на смену для диспетчера, раздел навесного оборудования и тяжёлого демонтажа.',
-    tags: ['Подбор по задачам', 'Заявка на смену', 'Чистый HTML/CSS/JS'],
-    image: './images/concept-pegas.webp',
-    demoUrl: 'https://yabl1ch.github.io/concept-pegas/',
-    demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
     id: 'b2b-design-pack',
-    index: '07',
+    index: '06',
     title: 'B2B-презентации, инфографика и макеты',
     category: 'Дизайн и презентации',
     description:
@@ -224,6 +232,20 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     image: './images/b2b-design-pack.webp',
     demoUrl: 'https://kwork.ru/user/yabl1ch',
     demoLabel: 'Смотреть на Kwork',
+    featured: true,
+  },
+  {
+    id: 'demo-kryazh-workshop',
+    index: '07',
+    title: 'Кряж — столярная мастерская',
+    category: 'Многостраничный сайт',
+    description:
+      '15-страничный редакционный сайт мебельной мастерской на чистом HTML, CSS и JS без конструкторов. Асимметричная сетка, таблица артикулов, интерактивный расчёт стоимости стола и плавный скролл.',
+    tags: ['15 страниц', 'Калькулятор стола', 'Чистый HTML/CSS/JS'],
+    image: './images/demo-kryazh-workshop.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-kryazh-workshop/',
+    demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
     id: 'yabl1ch-masker',
@@ -236,100 +258,11 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     image: './images/yabl1ch-masker.webp',
     demoUrl: 'https://github.com/Yabl1ch/yabl1ch-masker/releases/tag/v1.3.0',
     demoLabel: 'Открыть релиз',
-  },
-  {
-    id: 'demo-kryazh-workshop',
-    index: '09',
-    title: 'Кряж — столярная мастерская',
-    category: 'Многостраничный сайт',
-    description:
-      '15-страничный редакционный сайт мебельной мастерской на чистом HTML, CSS и JS без конструкторов. Асимметричная сетка, таблица артикулов, интерактивный расчёт стоимости стола и плавный скролл.',
-    tags: ['15 страниц', 'Калькулятор стола', 'Чистый HTML/CSS/JS'],
-    image: './images/demo-kryazh-workshop.webp',
-    demoUrl: 'https://yabl1ch.github.io/demo-kryazh-workshop/',
-    demoLabel: 'Открыть демо',
-  },
-  {
-    id: 'demo-valday-tehnika',
-    index: '10',
-    title: 'Валдай Техника — каталог спецтехники',
-    category: 'B2B-каталог и аренда',
-    description:
-      '6-страничный B2B-каталог продажи и аренды мини-спецтехники и навесного оборудования на чистом HTML, CSS и JS. Живые фильтры каталога, карточка модели с подбором орудий, корзина-смета и расчёт смены/лизинга.',
-    tags: ['6 страниц', 'Фильтры и смета', 'Калькулятор аренды'],
-    image: './images/demo-valday-tehnika.webp',
-    demoUrl: 'https://yabl1ch.github.io/demo-valday-tehnika/',
-    demoLabel: 'Открыть демо',
-  },
-  {
-    id: 'demo-veresk-clinic',
-    index: '11',
-    title: 'Вереск — стоматологическая клиника',
-    category: 'Многостраничный сайт',
-    description:
-      '6-страничный светлый редакционный сайт частной стоматологии: интерактивный прайс с поиском и сбором предварительной сметы, фильтр врачей с записью, клинические разборы и калькулятор плана лечения.',
-    tags: ['6 страниц', 'Прайс и смета', 'Запись к врачам'],
-    image: './images/demo-veresk-clinic.webp',
-    demoUrl: 'https://yabl1ch.github.io/demo-veresk-clinic/',
-    demoLabel: 'Открыть демо',
-  },
-  {
-    id: 'kora-roastery',
-    index: '12',
-    title: 'KORA ROASTERY',
-    category: 'Демо-лендинг',
-    description:
-      'Витрина обжарочной спешелти-кофе с карточками лотов, аккуратной типографикой, плавным скроллом и точной адаптацией под телефоны и широкие экраны.',
-    tags: ['Витрина лотов', 'Плавный скролл', 'Адаптив'],
-    image: './images/kora-roastery.webp',
-    demoUrl: 'https://yabl1ch.github.io/demo-kora-roastery/',
-    demoLabel: 'Открыть демо',
-  },
-  {
-    id: 'pulseflow',
-    index: '13',
-    title: 'PulseFlow',
-    category: 'Демо-лендинг',
-    description:
-      'Интерактивный лендинг сервиса автоматизации и аналитики. Собран на модульной Bento-сетке с чёткой структурой экранов и отзывчивыми переходами.',
-    tags: ['Bento-сетка', 'Интерактив', 'Высокая читаемость'],
-    image: './images/pulseflow.webp',
-    demoUrl: 'https://yabl1ch.github.io/demo-pulseflow/',
-    demoLabel: 'Открыть демо',
-  },
-  {
-    id: 'glyph-master',
-    index: '14',
-    title: 'Glyph Master',
-    category: 'Веб-инструмент',
-    description:
-      'Локальный редактор шрифтов в браузере без подписок. Рисование глифов по сетке с калькой, живой предпросмотр фраз и экспорт сразу в TTF, OTF и WOFF2 одним ZIP-архивом.',
-    tags: ['RU + EN раскладки', 'TTF / OTF / WOFF2', 'Локальная сборка'],
-    image: './images/glyph-master.webp',
-  },
-  {
-    id: 'aura-studio',
-    index: '15',
-    title: 'Aura Studio',
-    category: 'Веб-приложение с ИИ',
-    description:
-      'Инструмент быстрого подбора визуального стиля перед версткой. По короткому описанию через нейросеть подбирает палитру, контрасты, шрифтовую пару и готовый дизайн-профиль.',
-    tags: ['Палитры и контраст', 'Шрифтовые пары', 'Экспорт токенов'],
-    image: './images/aura-studio.webp',
-  },
-  {
-    id: 'yabl1ch-voice',
-    index: '16',
-    title: 'Yabl1chVoice',
-    category: 'Программа для Windows',
-    description:
-      'Лёгкая утилита обработки голоса для Windows в реальном времени без рекламы и лишней нагрузки. Модульный тёмный интерфейс, пресеты, шумодав и 10-полосный эквалайзер.',
-    tags: ['Задержка ~21 мс', '10-полосный EQ', 'Шумодав и пресеты'],
-    image: './images/yabl1chvoice.webp',
+    featured: true,
   },
   {
     id: 'demo-aero-corp',
-    index: '17',
+    index: '09',
     title: 'АвиаТех Групп',
     category: 'Корпоративный сайт',
     description:
@@ -338,20 +271,192 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     image: './images/demo-aero-corp.webp',
     demoUrl: 'https://yabl1ch.github.io/demo-aero-corp/',
     demoLabel: 'Открыть демо',
+    featured: true,
   },
   {
     id: 'demo-agro-monitor',
-    index: '18',
+    index: '10',
     title: 'АгроСпутник',
-    category: 'Веб-сервис мониторинга',
+    category: 'Карта и мониторинг',
     description:
       'Мобильный веб-сервис спутникового мониторинга полей: интерактивная карта Leaflet (NDVI/NDMI), живой 3-дневный «Светофор опрыскивания» через Open-Meteo API и контрастный интерфейс под работу на солнце.',
     tags: ['Leaflet', 'Open-Meteo API', 'Mobile UI'],
     image: './images/demo-agro-monitor.webp',
     demoUrl: 'https://yabl1ch.github.io/demo-agro-monitor/',
     demoLabel: 'Открыть демо',
+    featured: true,
+  },
+  {
+    id: 'pulseflow',
+    index: '11',
+    title: 'PulseFlow',
+    category: 'B2B SaaS-лендинг',
+    description:
+      'Интерактивный лендинг сервиса автоматизации и аналитики. Собран на модульной Bento-сетке с чёткой структурой экранов и отзывчивыми переходами.',
+    tags: ['Bento-сетка', 'Интерактив', 'Высокая читаемость'],
+    image: './images/pulseflow.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-pulseflow/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'kora-roastery',
+    index: '12',
+    title: 'KORA ROASTERY',
+    category: 'E-commerce бренд',
+    description:
+      'Витрина обжарочной спешелти-кофе с карточками лотов, аккуратной типографикой, плавным скроллом и точной адаптацией под телефоны и широкие экраны.',
+    tags: ['Витрина лотов', 'Плавный скролл', 'Адаптив'],
+    image: './images/kora-roastery.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-kora-roastery/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'concept-smilespa',
+    index: '13',
+    title: 'Стоматология Smile Spa',
+    category: 'Концепт сайта',
+    description:
+      'Концепт сайта и интерактивной прайс-витрины для центра взрослой стоматологии: подбор услуг по шести направлениям, запись в три клика, блок лечения во сне и быстрая сборка обращения.',
+    tags: ['Прайс-витрина', 'Подбор услуги', 'Чистый HTML/CSS/JS'],
+    image: './images/concept-smilespa.webp',
+    demoUrl: 'https://yabl1ch.github.io/concept-smilespa/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'concept-spetstehnika1',
+    index: '14',
+    title: 'Спецтехника №1',
+    category: 'B2B-каталог и аренда',
+    description:
+      'Каталог 13 машин и калькулятор смены с переключением режима «без НДС / с НДС». Подбор спецтехники по задаче на объекте, расчёт смен и сыпучих материалов с отправкой заявки диспетчеру.',
+    tags: ['13 машин в каталоге', 'Калькулятор с НДС', 'Чистый HTML/CSS/JS'],
+    image: './images/concept-spetstehnika1.webp',
+    demoUrl: 'https://yabl1ch.github.io/concept-spetstehnika1/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'concept-pegas',
+    index: '15',
+    title: 'СК «Пегас» — спецтехника в Санкт-Петербурге',
+    category: 'B2B-каталог и аренда',
+    description:
+      'Концепт сайта для петербургского парка спецтехники без посредников: подбор машин по виду работ и маркам, сборка заявки на смену для диспетчера, раздел навесного оборудования и тяжёлого демонтажа.',
+    tags: ['Подбор по задачам', 'Заявка на смену', 'Чистый HTML/CSS/JS'],
+    image: './images/concept-pegas.webp',
+    demoUrl: 'https://yabl1ch.github.io/concept-pegas/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'demo-valday-tehnika',
+    index: '16',
+    title: 'Валдай Техника — каталог спецтехники',
+    category: 'B2B-каталог и аренда',
+    description:
+      '6-страничный B2B-каталог продажи и аренды мини-спецтехники и навесного оборудования на чистом HTML, CSS и JS. Живые фильтры каталога, карточка модели с подбором орудий, корзина-смета и расчёт смены/лизинга.',
+    tags: ['6 страниц', 'Фильтры и смета', 'Калькулятор аренды'],
+    image: './images/demo-valday-tehnika.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-valday-tehnika/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'demo-veresk-clinic',
+    index: '17',
+    title: 'Вереск — стоматологическая клиника',
+    category: 'Многостраничный сайт',
+    description:
+      '6-страничный светлый редакционный сайт частной стоматологии: интерактивный прайс с поиском и сбором предварительной сметы, фильтр врачей с записью, клинические разборы и калькулятор плана лечения.',
+    tags: ['6 страниц', 'Прайс и смета', 'Запись к врачам'],
+    image: './images/demo-veresk-clinic.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-veresk-clinic/',
+    demoLabel: 'Открыть демо',
+    featured: false,
+  },
+  {
+    id: 'glyph-master',
+    index: '18',
+    title: 'Glyph Master',
+    category: 'Веб-инструмент',
+    description:
+      'Локальный редактор шрифтов в браузере без подписок. Рисование глифов по сетке с калькой, живой предпросмотр фраз и экспорт сразу в TTF, OTF и WOFF2 одним ZIP-архивом.',
+    tags: ['RU + EN раскладки', 'TTF / OTF / WOFF2', 'Локальная сборка'],
+    image: './images/glyph-master.webp',
+    featured: false,
+  },
+  {
+    id: 'aura-studio',
+    index: '19',
+    title: 'Aura Studio',
+    category: 'Веб-приложение с ИИ',
+    description:
+      'Инструмент быстрого подбора визуального стиля перед версткой. По короткому описанию через нейросеть подбирает палитру, контрасты, шрифтовую пару и готовый дизайн-профиль.',
+    tags: ['Палитры и контраст', 'Шрифтовые пары', 'Экспорт токенов'],
+    image: './images/aura-studio.webp',
+    featured: false,
+  },
+  {
+    id: 'yabl1ch-voice',
+    index: '20',
+    title: 'Yabl1chVoice',
+    category: 'Программа для Windows',
+    description:
+      'Лёгкая утилита обработки голоса для Windows в реальном времени без рекламы и лишней нагрузки. Модульный тёмный интерфейс, пресеты, шумодав и 10-полосный эквалайзер.',
+    tags: ['Задержка ~21 мс', '10-полосный EQ', 'Шумодав и пресеты'],
+    image: './images/yabl1chvoice.webp',
+    featured: false,
   },
 ];
+
+export const AGENCY_OFFERS: AgencyOfferItem[] = [
+  {
+    id: 'agency-layout-fixes',
+    index: '01',
+    title: 'Правки вёрстки и адаптив 360px',
+    price: 'от 2 500 ₽',
+    timeline: '24 часа',
+    description: 'Точечные исправления сетки, шрифтов, мобильной версии и форм на готовом сайте без поломки существующего кода.',
+    icon: 'layout',
+  },
+  {
+    id: 'agency-landing-quiz',
+    index: '02',
+    title: 'Лендинг или рекламный квиз без подписок',
+    price: 'от 12 000 ₽',
+    timeline: '2–4 дня',
+    description: 'Быстрый код на HTML/CSS/JS или React под деплой на хостинг клиента. Никаких конструкторов и ежемесячных тарифов.',
+    icon: 'globe',
+    link: {
+      label: 'Смотреть пример квиза',
+      url: 'https://yabl1ch.github.io/demo-quiz-remont/',
+    },
+  },
+  {
+    id: 'agency-tg-bot',
+    index: '03',
+    title: 'Telegram-бот / Mini App под ключ',
+    price: 'от 10 000 ₽',
+    timeline: '2–4 дня',
+    description: 'Приём заявок, витрины, калькуляторы и рассылки с подключением к таблицам, CRM или серверу с автоперезапуском.',
+    icon: 'bot',
+  },
+  {
+    id: 'agency-presentation',
+    index: '04',
+    title: 'Коммерческая презентация / КП',
+    price: 'от 4 000 ₽',
+    timeline: '24 часа',
+    description: 'Аккуратная вёрстка слайдов, схем и PDF-предложений под стиль вашего клиента с подготовкой к экрану и печати.',
+    icon: 'presentation',
+  },
+];
+
+export const AGENCY_TERMS_NOTE =
+  'Работаю под вашим брендом (white-label), аккуратный код без конструкторов, на связи без выходных 27 дек – 8 янв. Оплата по самозанятости или 50/50.';
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
