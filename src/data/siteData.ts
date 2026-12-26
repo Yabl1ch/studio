@@ -154,8 +154,44 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     demoLabel: 'Открыть демо',
   },
   {
-    id: 'yabl1ch-masker',
+    id: 'concept-smilespa',
     index: '02',
+    title: 'Стоматология Smile Spa',
+    category: 'Концепт сайта',
+    description:
+      'Концепт сайта и интерактивной прайс-витрины для центра взрослой стоматологии: подбор услуг по шести направлениям, запись в три клика, блок лечения во сне и быстрая сборка обращения.',
+    tags: ['Прайс-витрина', 'Подбор услуги', 'Чистый HTML/CSS/JS'],
+    image: './images/concept-smilespa.webp',
+    demoUrl: 'https://yabl1ch.github.io/concept-smilespa/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'concept-spetstehnika1',
+    index: '03',
+    title: 'Спецтехника №1',
+    category: 'B2B-каталог и аренда',
+    description:
+      'Каталог 13 машин и калькулятор смены с переключением режима «без НДС / с НДС». Подбор спецтехники по задаче на объекте, расчёт смен и сыпучих материалов с отправкой заявки диспетчеру.',
+    tags: ['13 машин в каталоге', 'Калькулятор с НДС', 'Чистый HTML/CSS/JS'],
+    image: './images/concept-spetstehnika1.webp',
+    demoUrl: 'https://yabl1ch.github.io/concept-spetstehnika1/',
+    demoLabel: 'Открыть демо',
+  },
+  {
+    id: 'b2b-design-pack',
+    index: '04',
+    title: 'B2B-презентации, инфографика и макеты',
+    category: 'Дизайн и презентации',
+    description:
+      'Серия коммерческих презентаций для B2B-компаний, наглядной инфографики процессов, фирменных грамот и лого-систем. Чистая типографика, выверенная сетка слайдов и подготовка макетов под печать и экран.',
+    tags: ['B2B-презентации', 'Инфографика', 'Корпоративные макеты'],
+    image: './images/b2b-design-pack.webp',
+    demoUrl: 'https://kwork.ru/user/yabl1ch',
+    demoLabel: 'Смотреть на Kwork',
+  },
+  {
+    id: 'yabl1ch-masker',
+    index: '05',
     title: 'Yabl1ch Masker',
     category: 'Расширение Chrome',
     description:
@@ -167,7 +203,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-kryazh-workshop',
-    index: '03',
+    index: '06',
     title: 'Кряж — столярная мастерская',
     category: 'Многостраничный сайт',
     description:
@@ -179,7 +215,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-valday-tehnika',
-    index: '04',
+    index: '07',
     title: 'Валдай Техника — каталог спецтехники',
     category: 'B2B-каталог и аренда',
     description:
@@ -191,7 +227,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-veresk-clinic',
-    index: '05',
+    index: '08',
     title: 'Вереск — стоматологическая клиника',
     category: 'Многостраничный сайт',
     description:
@@ -203,7 +239,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'kora-roastery',
-    index: '06',
+    index: '09',
     title: 'KORA ROASTERY',
     category: 'Демо-лендинг',
     description:
@@ -215,7 +251,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'pulseflow',
-    index: '07',
+    index: '10',
     title: 'PulseFlow',
     category: 'Демо-лендинг',
     description:
@@ -227,7 +263,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'glyph-master',
-    index: '08',
+    index: '11',
     title: 'Glyph Master',
     category: 'Веб-инструмент',
     description:
@@ -237,7 +273,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'aura-studio',
-    index: '09',
+    index: '12',
     title: 'Aura Studio',
     category: 'Веб-приложение с ИИ',
     description:
@@ -247,7 +283,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'yabl1ch-voice',
-    index: '10',
+    index: '13',
     title: 'Yabl1chVoice',
     category: 'Программа для Windows',
     description:
@@ -257,7 +293,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-aero-corp',
-    index: '11',
+    index: '14',
     title: 'АвиаТех Групп',
     category: 'Корпоративный сайт',
     description:
@@ -269,7 +305,7 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   },
   {
     id: 'demo-agro-monitor',
-    index: '12',
+    index: '15',
     title: 'АгроСпутник',
     category: 'Веб-сервис мониторинга',
     description:

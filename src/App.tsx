@@ -391,7 +391,7 @@ export default function App() {
                 </h2>
               </div>
               <p className="max-w-[44ch] text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
-                Девять реализованных проектов: Mini App в Telegram, Chrome-расширение, корпоративный сайт, веб-сервис мониторинга, лендинги, веб-инструменты и программа для Windows.
+                Пятнадцать реализованных проектов: концепты сайтов, B2B-каталоги с калькуляторами, презентации и инфографика, Telegram Mini App, Chrome-расширение, веб-сервисы и утилита для Windows.
               </p>
             </div>
           </Reveal>
